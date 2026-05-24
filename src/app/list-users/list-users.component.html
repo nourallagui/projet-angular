@@ -1,1 +1,34 @@
-<p>list-users works!</p>
+<div class="users-header">
+  <span class="sub-title">👥 Équipe & Contributeurs</span>
+  <h2>Annuaire des Utilisateurs</h2>
+  <p>Rencontrez les innovateurs qui proposent, votent et participent au développement de notre boîte à idées.</p>
+</div>
+
+<div class="users-grid">
+  <div class="user-card glass-panel" *ngFor="let user of users">
+    <div class="user-avatar-wrapper">
+      <img [src]="user.avatar" [alt]="user.nom" class="user-avatar">
+      <span class="contribution-count-badge" title="Nombre d'idées soumises">
+        💡 {{ user.nbContributions }}
+      </span>
+    </div>
+    
+    <h3 class="user-name">{{ user.nom }}</h3>
+    <span class="user-role">{{ user.role }}</span>
+    
+    <a [href]="'mailto:' + user.email" class="user-email">
+      ✉️ {{ user.email }}
+    </a>
+    
+    <div class="user-stats">
+      <div class="stat-box">
+        <span class="stat-val">{{ user.nbContributions }}</span>
+        <span class="stat-lbl">Contributions</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-val">Actif</span>
+        <span class="stat-lbl">Statut</span>
+      </div>
+    </div>
+  </div>
+</div>

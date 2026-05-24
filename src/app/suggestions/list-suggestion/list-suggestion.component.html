@@ -1,0 +1,143 @@
+<div class="list-suggestion-header">
+  <div class="title-area">
+    <span class="sub-title">💡 Intelligence Collective</span>
+    <h2>Boîte à suggestions</h2>
+    <p>Parcourez les propositions de la communauté, votez pour vos favorites, ou proposez votre propre idée !</p>
+  </div>
+  <div class="action-area">
+    <a routerLink="/suggestions/add" class="btn btn-primary">
+      <span>➕ Soumettre une suggestion</span>
+    </a>
+  </div>
+</div>
+
+<!-- API Status Alert Banner -->
+<div *ngIf="apiError" class="status-banner banner-warning">
+  <div class="banner-icon">⚠️</div>
+  <div class="banner-text">
+    <strong>Mode Hors-ligne (Données statiques) :</strong> Le backend n'est pas démarré à l'adresse <code>http://localhost:3000</code>.
+    Pour connecter l'API dynamique, lancez la commande <code>npm run backend</code> dans votre console !
+  </div>
+</div>
+<div *ngIf="isUsingApi" class="status-banner banner-success">
+  <div class="banner-icon">📡</div>
+  <div class="banner-text">
+    <strong>Mode API connecté :</strong> Les données sont synchronisées en temps réel avec le serveur <code>json-server</code>.
+  </div>
+</div>
+
+<!-- Main Grid Layout (Suggestions + Favorites Sidebar) -->
+<div class="suggestions-layout">
+  
+  <div class="suggestions-main">
+    <!-- Filter Bar (Requirement 5) -->
+    <div class="filter-bar glass-panel">
+      <div class="filter-group-text">
+        <span class="input-icon">🔍</span>
+        <input class="form-control" type="text" [(ngModel)]="searchTerm" placeholder="Rechercher par titre...">
+      </div>
+      <div class="filter-group-select">
+        <span class="input-icon">📂</span>
+        <select class="form-control" [(ngModel)]="selectedCategory">
+          <option value="">Toutes les catégories</option>
+          <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+        </select>
+      </div>
+      <button class="btn btn-secondary btn-reset" (click)="resetFilters()" [disabled]="!searchTerm && !selectedCategory">
+        <span>🔄 Effacer</span>
+      </button>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="filteredSuggestions.length === 0" class="empty-state glass-panel">
+      <span class="empty-icon">📂</span>
+      <h3>Aucune suggestion trouvée</h3>
+      <p>Aucune idée ne correspond à votre recherche. Soyez le premier à proposer un projet dans cette catégorie !</p>
+      <button class="btn btn-primary" (click)="resetFilters()">Réinitialiser les filtres</button>
+    </div>
+
+    <!-- Suggestions Cards Grid (Requirement 2) -->
+    <div class="cards-grid" *ngIf="filteredSuggestions.length > 0">
+      <div class="suggestion-card glass-panel" 
+           *ngFor="let suggestion of filteredSuggestions"
+           [routerLink]="['/suggestions', suggestion.id]">
+        
+        <div class="card-top">
+          <span class="card-category">{{ suggestion.categorie }}</span>
+          <span class="badge" [ngClass]="{
+            'badge-approuvee': suggestion.statut === 'approuvee',
+            'badge-attente': suggestion.statut === 'en attente',
+            'badge-refusee': suggestion.statut === 'refusee'
+          }">{{ suggestion.statut }}</span>
+        </div>
+
+        <h3 class="card-title">{{ suggestion.titre }}</h3>
+        
+        <p class="card-desc">{{ suggestion.description | slice:0:110 }}{{ suggestion.description.length > 110 ? '...' : '' }}</p>
+
+        <div class="card-meta">
+          <span class="meta-date">📅 {{ suggestion.date }}</span>
+          <span class="meta-likes">👍 {{ suggestion.nbLikes }} likes</span>
+        </div>
+
+        <!-- Card Action Buttons (Requirement 4 & 10) -->
+        <div class="card-actions">
+          <!-- Show actions only if status != refusee -->
+          <ng-container *ngIf="suggestion.statut !== 'refusee'; else refusedTemplate">
+            <button class="btn-action btn-like" 
+                    (click)="like(suggestion); $event.stopPropagation()"
+                    title="Aimer cette idée">
+              <span>👍 Like ({{ suggestion.nbLikes }})</span>
+            </button>
+            <button class="btn-action btn-favorite" 
+                    [ngClass]="{'active-fav': isFavorite(suggestion)}"
+                    (click)="toggleFavorite(suggestion); $event.stopPropagation()"
+                    title="Ajouter aux favoris">
+              <span>⭐ {{ isFavorite(suggestion) ? 'Favori' : 'Favoris' }}</span>
+            </button>
+          </ng-container>
+          <ng-template #refusedTemplate>
+            <span class="refused-label">❌ Non disponible (suggestion refusée)</span>
+          </ng-template>
+
+          <!-- Delete button (API/Admin action) -->
+          <button class="btn-delete-icon" 
+                  (click)="deleteSuggestion(suggestion.id, $event)"
+                  title="Supprimer la suggestion">
+            🗑️
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar Favorites List (Requirement 4) -->
+  <aside class="suggestions-sidebar glass-panel">
+    <div class="sidebar-header">
+      <span class="sidebar-icon">⭐</span>
+      <h3>Mes Favoris ({{ favoriteSuggestions.length }})</h3>
+    </div>
+    
+    <div class="sidebar-content">
+      <div *ngIf="favoriteSuggestions.length === 0" class="sidebar-empty">
+        <p>Cliquez sur le bouton ⭐ d'une carte pour l'ajouter à vos favoris.</p>
+      </div>
+      
+      <ul class="favorites-list" *ngIf="favoriteSuggestions.length > 0">
+        <li class="favorite-item" *ngFor="let fav of favoriteSuggestions" [routerLink]="['/suggestions', fav.id]">
+          <div class="fav-info">
+            <span class="fav-title">{{ fav.titre }}</span>
+            <span class="fav-cat">{{ fav.categorie }}</span>
+          </div>
+          <button class="btn-remove-fav" 
+                  (click)="toggleFavorite(fav); $event.stopPropagation()" 
+                  title="Retirer des favoris">
+            ✕
+          </button>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+</div>

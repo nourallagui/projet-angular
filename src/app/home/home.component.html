@@ -1,13 +1,13 @@
-<div>Interpolation:{{v1}}</div>
-<div>Property Binding: <img [src]="v2" alt=""></div>
-
-<div>Event Binding: <button (click)="fn()">Click me</button></div>
-
-<div>Two way Binding: <input [(ngModel)]="v3" type="text"> {{v3}}</div>
-
-<div *ngIf="v4 < 5">
-  <p>Bonjour tout le monde</p>
+<div class="home-hero glass-panel">
+  <div class="hero-content">
+    <span class="hero-badge">🎓 Initiation Angular</span>
+    <h1 class="hero-title">Bienvenue sur <span class="logo-highlight">Suggestify</span></h1>
+    <p class="hero-subtitle">
+      Explorez la boîte à suggestions, proposez de nouvelles idées de projets innovants, et gérez vos favoris.
+    </p>
+    <div class="hero-actions">
+      <a routerLink="/listSuggestion" class="btn btn-primary">📖 Consulter les suggestions</a>
+      <a routerLink="/suggestions/add" class="btn btn-secondary">💡 Soumettre une idée</a>
+    </div>
+  </div>
 </div>
-
-<div *ngFor="let student of students2, let i=index">
-  <p>{{i}} - {{student.id}}  {{student.name}}  {{student.age}}</p>

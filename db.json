@@ -1,0 +1,40 @@
+{
+  "suggestions": [
+    {
+      "id": "1",
+      "titre": "Plateforme d'apprentissage IA pour lycéens",
+      "description": "Une application web interactive utilisant des modèles de langage locaux pour fournir un soutien scolaire personnalisé aux élèves du secondaire.",
+      "categorie": "Éducation",
+      "date": "2026-05-10",
+      "statut": "approuvee",
+      "nbLikes": 24
+    },
+    {
+      "id": "2",
+      "titre": "Capteurs de qualité de l'air urbains",
+      "description": "Déployer un réseau de petits capteurs connectés IoT à bas coût à travers les parcs et carrefours de la ville pour cartographier la pollution.",
+      "categorie": "Environnement",
+      "date": "2026-05-18",
+      "statut": "en attente",
+      "nbLikes": 8
+    },
+    {
+      "id": "3",
+      "titre": "Téléconsultation médicale simplifiée",
+      "description": "Un portail épuré et sécurisé pour faciliter la prise de rendez-vous en ligne avec des professionnels de santé locaux pour les seniors.",
+      "categorie": "Santé",
+      "date": "2026-05-20",
+      "statut": "refusee",
+      "nbLikes": 3
+    },
+    {
+      "id": "4",
+      "titre": "Système de covoiturage de quartier autonome",
+      "description": "Une application mobile collaborative de covoiturage résidentiel facilitant les trajets quotidiens entre voisins travaillant dans la même zone.",
+      "categorie": "Technologie",
+      "date": "2026-05-22",
+      "statut": "approuvee",
+      "nbLikes": 15
+    }
+  ]
+}

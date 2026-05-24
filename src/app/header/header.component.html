@@ -1,1 +1,32 @@
-<p>header works!</p>
+<header class="header">
+  <div class="header-container">
+    <div class="logo">
+      <span class="logo-icon">💡</span>
+      <span class="logo-text">Suggest<span class="logo-highlight">ify</span></span>
+    </div>
+    <nav class="nav">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+            <span class="link-icon">🏠</span> Accueil
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/listSuggestion" routerLinkActive="active-link">
+            <span class="link-icon">📋</span> Suggestions
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/suggestions/add" routerLinkActive="active-link">
+            <span class="link-icon">➕</span> Proposer
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/users" routerLinkActive="active-link">
+            <span class="link-icon">👥</span> Utilisateurs
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

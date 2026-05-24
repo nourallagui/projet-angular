@@ -1,0 +1,67 @@
+<div class="details-container">
+  
+  <!-- Loading state -->
+  <div *ngIf="isLoading" class="loading-state glass-panel">
+    <div class="spinner"></div>
+    <p>Chargement des détails de la suggestion...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="!isLoading && errorMessage" class="error-panel glass-panel">
+    <span class="error-icon">⚠️</span>
+    <h3>Oups ! Une erreur est survenue</h3>
+    <p>{{ errorMessage }}</p>
+    <button class="btn btn-primary" (click)="goBack()">Retour à la liste</button>
+  </div>
+
+  <!-- Suggestion Content Details -->
+  <article *ngIf="!isLoading && suggestion" class="suggestion-detail-sheet glass-panel">
+    
+    <div class="sheet-header">
+      <button class="btn btn-secondary btn-back" (click)="goBack()">
+        <span>⬅️ Retour à la liste</span>
+      </button>
+      <div class="header-badges">
+        <span class="detail-category">{{ suggestion.categorie }}</span>
+        <span class="badge" [ngClass]="{
+          'badge-approuvee': suggestion.statut === 'approuvee',
+          'badge-attente': suggestion.statut === 'en attente',
+          'badge-refusee': suggestion.statut === 'refusee'
+        }">{{ suggestion.statut }}</span>
+      </div>
+    </div>
+
+    <div class="sheet-body">
+      <h1 class="detail-title">{{ suggestion.titre }}</h1>
+      
+      <div class="detail-meta">
+        <span class="meta-item">📅 Date de création : <strong>{{ suggestion.date }}</strong></span>
+        <span class="meta-item">👍 Likes accumulés : <strong>{{ suggestion.nbLikes }}</strong></span>
+      </div>
+
+      <div class="detail-desc-box">
+        <h3>Description du projet</h3>
+        <p class="detail-description">{{ suggestion.description }}</p>
+      </div>
+    </div>
+
+    <!-- Action Tray (Requirement 4) -->
+    <div class="sheet-footer">
+      <ng-container *ngIf="suggestion.statut !== 'refusee'; else lockedTemplate">
+        <button class="btn btn-primary btn-like" (click)="like()">
+          <span>👍 Aimer cette suggestion ({{ suggestion.nbLikes }})</span>
+        </button>
+        <button class="btn btn-secondary btn-fav" [ngClass]="{'active-fav': isFavorite}" (click)="toggleFavorite()">
+          <span>⭐ {{ isFavorite ? 'Retirer des Favoris' : 'Ajouter aux Favoris' }}</span>
+        </button>
+      </ng-container>
+      <ng-template #lockedTemplate>
+        <div class="locked-banner">
+          <span class="lock-icon">🔒</span>
+          <p>Cette suggestion a été refusée. Les interactions (Likes, Favoris) sont verrouillées pour ce projet.</p>
+        </div>
+      </ng-template>
+    </div>
+
+  </article>
+</div>

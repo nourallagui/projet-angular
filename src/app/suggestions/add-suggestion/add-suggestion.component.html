@@ -1,0 +1,92 @@
+<div class="form-container">
+  <div class="form-header">
+    <span class="sub-title">💡 Partagez votre génie</span>
+    <h2>Proposer une idée</h2>
+    <p>Remplissez les détails ci-dessous pour soumettre votre projet au vote de la communauté.</p>
+  </div>
+
+  <form [formGroup]="suggestionForm" (ngSubmit)="onSubmit()" class="glass-panel suggestion-form">
+    
+    <!-- Title Field -->
+    <div class="form-group">
+      <label for="titre" class="form-label">Titre de la suggestion <span class="required-star">*</span></label>
+      <input type="text" 
+             id="titre" 
+             class="form-control" 
+             formControlName="titre"
+             placeholder="Ex: Refonte du tri sélectif municipal"
+             [ngClass]="{'is-invalid': f['titre'].touched && f['titre'].invalid}">
+      
+      <div *ngIf="f['titre'].touched && f['titre'].invalid" class="error-container">
+        <span *ngIf="f['titre'].errors?.['required']" class="error-message">⚠️ Le titre est obligatoire.</span>
+        <span *ngIf="f['titre'].errors?.['minlength']" class="error-message">⚠️ Le titre doit contenir au moins 5 caractères (actuellement {{ f['titre'].value?.length || 0 }}).</span>
+        <span *ngIf="f['titre'].errors?.['pattern']" class="error-message">⚠️ Le titre doit commencer par une lettre MAJUSCULE (ex: "Mon projet" et non "mon projet").</span>
+      </div>
+    </div>
+
+    <!-- Category Dropdown Field -->
+    <div class="form-group">
+      <label for="categorie" class="form-label">Catégorie <span class="required-star">*</span></label>
+      <select id="categorie" 
+              class="form-control select-control" 
+              formControlName="categorie"
+              [ngClass]="{'is-invalid': f['categorie'].touched && f['categorie'].invalid}">
+        <option value="" disabled selected>Choisir une catégorie...</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+      
+      <div *ngIf="f['categorie'].touched && f['categorie'].invalid" class="error-container">
+        <span *ngIf="f['categorie'].errors?.['required']" class="error-message">⚠️ Veuillez choisir une catégorie.</span>
+      </div>
+    </div>
+
+    <!-- Description Area -->
+    <div class="form-group">
+      <label for="description" class="form-label">Description du projet <span class="required-star">*</span></label>
+      <textarea id="description" 
+                rows="6" 
+                class="form-control textarea-control" 
+                formControlName="description"
+                placeholder="Décrivez votre suggestion en détail. Expliquez le contexte, les objectifs, les bénéfices pour la communauté et comment l'implémenter..."
+                [ngClass]="{'is-invalid': f['description'].touched && f['description'].invalid}"></textarea>
+      
+      <div class="field-info">
+        <span class="char-counter" [ngClass]="{'counter-valid': (f['description'].value?.length || 0) >= 30}">
+          Caractères : {{ f['description'].value?.length || 0 }} / 30 minimum
+        </span>
+      </div>
+
+      <div *ngIf="f['description'].touched && f['description'].invalid" class="error-container">
+        <span *ngIf="f['description'].errors?.['required']" class="error-message">⚠️ La description est obligatoire.</span>
+        <span *ngIf="f['description'].errors?.['minlength']" class="error-message">⚠️ La description doit faire au moins 30 caractères (actuellement {{ f['description'].value?.length || 0 }}).</span>
+      </div>
+    </div>
+
+    <!-- Readonly System Fields -->
+    <div class="system-fields-row">
+      <!-- Date Field -->
+      <div class="form-group flex-1">
+        <label for="date" class="form-label">Date de soumission <span class="system-badge">(Système)</span></label>
+        <input type="text" id="date" class="form-control" formControlName="date" readonly>
+      </div>
+
+      <!-- Status Field -->
+      <div class="form-group flex-1">
+        <label for="statut" class="form-label">Statut initial <span class="system-badge">(Système)</span></label>
+        <input type="text" id="statut" class="form-control text-capitalize" formControlName="statut" readonly>
+      </div>
+    </div>
+
+    <!-- Submit Area -->
+    <div class="form-actions mt-4">
+      <button type="button" class="btn btn-secondary" (click)="goBack()" [disabled]="isSubmitting">
+        <span>Annuler</span>
+      </button>
+      <button type="submit" class="btn btn-primary btn-submit" [disabled]="suggestionForm.invalid || isSubmitting">
+        <span *ngIf="!isSubmitting">🚀 Soumettre l'idée</span>
+        <span *ngIf="isSubmitting" class="submitting-spinner">Envoi en cours...</span>
+      </button>
+    </div>
+
+  </form>
+</div>
